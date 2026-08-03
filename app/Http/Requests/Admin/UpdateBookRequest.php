@@ -21,7 +21,7 @@ class UpdateBookRequest extends FormRequest
      */
     public function rules(): array
     {
-        $bookId = $this->route('book');
+        $bookId = $this->route('book')->id;
 
         return [
             'title' => ['required', 'string', 'max:255'],
