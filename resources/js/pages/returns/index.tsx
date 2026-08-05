@@ -376,8 +376,8 @@ export default function Index({ activeLoans, stats, filters }: PageProps) {
                 <div className="flex flex-col gap-3 lg:hidden">
                     {activeLoans.data.length === 0 ? (
                         <Card className="py-12 text-center">
-                            <CardContent>
-                                <BookMarked size={48} className="text-muted-foreground" />
+                            <CardContent className="flex flex-col items-center justify-center">
+                                <BookMarked size={48} className="text-muted-foreground mb-4" />
                                 <h3 className="text-lg font-semibold text-foreground">Tidak Ada Buku Dipinjam</h3>
                                 <p className="mt-2 text-sm text-muted-foreground">
                                     {filters.search

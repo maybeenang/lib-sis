@@ -337,8 +337,8 @@ export default function Index({ books, categories, filters, userStats }: PagePro
                     </div>
                 ) : (
                     <Card className="py-16 text-center">
-                        <CardContent>
-                            <BookIcon size={48} className="text-muted-foreground" />
+                        <CardContent className="flex flex-col items-center justify-center">
+                            <BookIcon size={48} className="text-muted-foreground mb-4" />
                             <h3 className="text-lg font-semibold text-foreground">Tidak Ada Buku</h3>
                             <p className="mt-2 text-sm text-muted-foreground">
                                 {filters.search || filters.category || filters.quick_filter

@@ -114,7 +114,7 @@ export function BookCard({ book, onShowDetail, onBorrow, onToggleFavorite, onTog
                 <Button variant="outline" size="sm" className="flex-1" onClick={() => onShowDetail(book)}>
                     Lihat Detail
                 </Button>
-                {isAuthenticated ? (
+                {isAuthenticated && (
                     isAvailable ? (
                         <Button size="sm" className="flex-1" onClick={() => onBorrow(book)}>
                             Pinjam Buku
@@ -124,13 +124,6 @@ export function BookCard({ book, onShowDetail, onBorrow, onToggleFavorite, onTog
                             Tidak Tersedia
                         </Button>
                     )
-                ) : (
-                    <Button size="sm" className="flex-1" asChild>
-                        <Link href="/auth/login">
-                            <LogIn size={14} className="mr-1.5" />
-                            Login
-                        </Link>
-                    </Button>
                 )}
             </CardFooter>
         </Card>

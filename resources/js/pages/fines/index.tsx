@@ -390,8 +390,8 @@ export default function Index() {
                         fines.data.map((fine) => <FineCard key={fine.id} fine={fine} finePerDay={finePerDay} onPay={handlePay} />)
                     ) : (
                         <Card className="py-12 text-center">
-                            <CardContent>
-                                <Receipt size={32} className="text-emerald-600" />
+                            <CardContent className="flex flex-col items-center justify-center">
+                                <Receipt size={32} className="text-emerald-600 mb-4" />
                                 <h3 className="text-lg font-semibold text-foreground">Tidak Ada Denda</h3>
                                 <p className="mt-2 text-sm text-muted-foreground">Anda tidak memiliki denda keterlambatan. Pertahankan!</p>
                             </CardContent>

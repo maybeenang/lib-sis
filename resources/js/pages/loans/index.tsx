@@ -417,8 +417,8 @@ export default function Index({ loans, stats, filters }: PageProps) {
                 <div className="flex flex-col gap-3 lg:hidden">
                     {loans.data.length === 0 ? (
                         <Card className="py-16 text-center">
-                            <CardContent>
-                                <BookOpen size={48} className="text-muted-foreground" />
+                            <CardContent className="flex flex-col items-center justify-center">
+                                <BookOpen size={48} className="text-muted-foreground mb-4" />
                                 <h3 className="text-lg font-semibold text-foreground">Belum Ada Peminjaman</h3>
                                 <p className="mt-2 text-sm text-muted-foreground">
                                     {filters.search
