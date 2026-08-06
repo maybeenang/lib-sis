@@ -4,7 +4,7 @@ import { Separator } from '@/components/ui/separator';
 import MainLayout from '@/layouts/main-layout';
 import { SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { BookOpen, Eye, Flag, LogIn } from 'lucide-react';
+import { BookOpen, Eye, Flag } from 'lucide-react';
 
 interface WelcomeProps {
     welcome_hero_image: string | null;
@@ -31,11 +31,7 @@ export default function Welcome({ welcome_hero_image }: WelcomeProps) {
 
                         <div className="mt-8 overflow-hidden rounded-2xl">
                             <div className="h-64 w-full bg-secondary md:h-80">
-                                <img
-                                    src={heroImage}
-                                    alt="Library Interior"
-                                    className="h-full w-full object-cover"
-                                />
+                                <img src={heroImage} alt="Library Interior" className="h-full w-full object-cover" />
                             </div>
                         </div>
 
@@ -53,14 +49,6 @@ export default function Welcome({ welcome_hero_image }: WelcomeProps) {
                                     Lihat Katalog Buku
                                 </Link>
                             </Button>
-                            {!isAuthenticated && (
-                                <Button size="lg" variant="outline" asChild>
-                                    <Link href="/auth/login">
-                                        <LogIn size={18} className="mr-2" />
-                                        Login Siswa
-                                    </Link>
-                                </Button>
-                            )}
                         </div>
                     </CardContent>
                 </Card>

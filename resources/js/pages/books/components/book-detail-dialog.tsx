@@ -35,7 +35,15 @@ interface BookDetailDialogProps {
     isAuthenticated?: boolean;
 }
 
-function BookCoverLarge({ title, category }: { title: string; category: string }) {
+function BookCoverLarge({ title, category, cover }: { title: string; category: string; cover?: string }) {
+    if (cover) {
+        return (
+            <div className="shadow-soft lg:shadow-soft-lg flex aspect-[3/4] w-full max-w-[140px] flex-col items-center justify-center overflow-hidden rounded-xl border">
+                <img src={`/storage/${cover}`} alt={title} className="h-full w-full object-cover" />
+            </div>
+        );
+    }
+
     return (
         <div
             className={`shadow-soft lg:shadow-soft-lg flex aspect-[3/4] w-full max-w-[140px] flex-col items-center justify-center rounded-xl p-6 text-white ${getCategoryColorSolid(category)}`}
@@ -126,7 +134,7 @@ export function BookDetailDialog({
             <div className="flex flex-col gap-6 pr-2 max-h-[70vh] overflow-y-auto">
                 {/* Hero Section */}
                 <div className="flex gap-5">
-                    <BookCoverLarge title={book.title} category={book.category} />
+                    <BookCoverLarge title={book.title} category={book.category} cover={book.cover} />
                     <div className="flex flex-1 flex-col justify-center gap-3">
                         <div>
                             <div className="flex items-start justify-between gap-2">
