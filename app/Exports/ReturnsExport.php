@@ -41,8 +41,8 @@ class ReturnsExport implements FromQuery, WithHeadings, WithMapping
     public function map($loan): array
     {
         return [
-            $loan->return_date ? $loan->return_date->format('d-m-Y') : '-',
-            $loan->due_date->format('d-m-Y'),
+            $loan->return_date ? \Carbon\Carbon::parse($loan->return_date)->format('d-m-Y') : '-',
+            $loan->due_date ? \Carbon\Carbon::parse($loan->due_date)->format('d-m-Y') : '-',
             $loan->user->name ?? '-',
             $loan->book->title ?? '-',
         ];

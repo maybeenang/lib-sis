@@ -40,7 +40,7 @@ class VisitsExport implements FromQuery, WithHeadings, WithMapping
     public function map($visit): array
     {
         return [
-            $visit->visited_at->format('d-m-Y H:i'),
+            $visit->visited_at ? \Carbon\Carbon::parse($visit->visited_at)->format('d-m-Y H:i') : '-',
             $visit->user->name ?? '-',
             $visit->user->nis ?? '-',
             $visit->user->full_class ?? '-',

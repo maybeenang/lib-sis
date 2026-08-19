@@ -40,8 +40,8 @@ class LoansExport implements FromQuery, WithHeadings, WithMapping
     public function map($loan): array
     {
         return [
-            $loan->loan_date->format('d-m-Y'),
-            $loan->due_date->format('d-m-Y'),
+            $loan->loan_date ? (\Carbon\Carbon::parse($loan->loan_date)->format('d-m-Y')) : '-',
+            $loan->due_date ? (\Carbon\Carbon::parse($loan->due_date)->format('d-m-Y')) : '-',
             $loan->user->name ?? '-',
             $loan->book->title ?? '-',
             $loan->status->label() ?? $loan->status,

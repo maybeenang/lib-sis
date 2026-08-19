@@ -40,7 +40,7 @@ class FinesExport implements FromQuery, WithHeadings, WithMapping
     public function map($fine): array
     {
         return [
-            $fine->created_at->format('d-m-Y'),
+            $fine->created_at ? \Carbon\Carbon::parse($fine->created_at)->format('d-m-Y') : '-',
             $fine->loan->user->name ?? '-',
             $fine->loan->book->title ?? '-',
             $fine->amount,
