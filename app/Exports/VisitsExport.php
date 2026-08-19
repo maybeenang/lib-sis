@@ -44,7 +44,7 @@ class VisitsExport implements FromQuery, WithHeadings, WithMapping
             $visit->user->name ?? '-',
             $visit->user->nis ?? '-',
             $visit->user->full_class ?? '-',
-            $visit->purpose,
+            $visit->notes,
         ];
     }
 }
