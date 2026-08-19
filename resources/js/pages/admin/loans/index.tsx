@@ -15,6 +15,7 @@ import { Label } from '@/components/ui/label';
 import { ServerTable } from '@/components/ui/server-table';
 import { Textarea } from '@/components/ui/textarea';
 import AdminLayout from '@/layouts/admin/admin-layout';
+import { ExportDialog } from '@/components/admin/export-dialog';
 import { formatDateTime } from '@/lib/utils';
 import type { PaginatedData } from '@/types';
 import { Head, router } from '@inertiajs/react';
@@ -358,9 +359,12 @@ export default function LoansIndex({ loans, stats, filters }: LoansIndexProps) {
 
             <div className="space-y-6">
                 {/* Page Header */}
-                <div>
-                    <h1 className="text-2xl font-bold text-foreground">Data Peminjaman</h1>
-                    <p className="mt-1 text-muted-foreground">Kelola permintaan dan peminjaman buku</p>
+                <div className="flex justify-between items-center">
+                    <div>
+                        <h1 className="text-2xl font-bold text-foreground">Data Peminjaman</h1>
+                        <p className="mt-1 text-muted-foreground">Kelola permintaan dan peminjaman buku</p>
+                    </div>
+                    <ExportDialog title="Data Peminjaman" exportUrl="/admin/loans/export" />
                 </div>
 
                 {/* Stats Cards */}

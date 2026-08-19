@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\ReturnsExport;
+use Maatwebsite\Excel\Facades\Excel;
+
 use App\Enums\FileType;
 use App\Enums\FineStatus;
 use App\Http\Controllers\Controller;
@@ -165,5 +168,10 @@ class ReturnController extends Controller
         return Inertia::render('admin/returns/show', [
             'returnData' => $returnData,
         ]);
+    }
+
+    public function export(Request $request)
+    {
+        return Excel::download(new ReturnsExport($request->start_date, $request->end_date), 'data-pengembalian.xlsx');
     }
 }

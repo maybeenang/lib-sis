@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\VisitsExport;
+use Maatwebsite\Excel\Facades\Excel;
+
 use App\Http\Controllers\Controller;
 use App\Models\LibraryVisit;
 use Carbon\Carbon;
@@ -91,5 +94,10 @@ class LibraryVisitController extends Controller
                 'search' => $search,
             ],
         ]);
+    }
+
+    public function export(Request $request)
+    {
+        return Excel::download(new VisitsExport($request->start_date, $request->end_date), 'data-kunjungan.xlsx');
     }
 }

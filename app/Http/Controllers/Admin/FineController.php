@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\FinesExport;
+use Maatwebsite\Excel\Facades\Excel;
+
 use App\Enums\FileType;
 use App\Enums\FineStatus;
 use App\Http\Controllers\Controller;
@@ -158,5 +161,10 @@ class FineController extends Controller
         return redirect()
             ->route('admin.fines.index')
             ->with('success', 'Bukti pembayaran ditolak. Siswa perlu mengunggah ulang.');
+    }
+
+    public function export(Request $request)
+    {
+        return Excel::download(new FinesExport($request->start_date, $request->end_date), 'data-denda.xlsx');
     }
 }

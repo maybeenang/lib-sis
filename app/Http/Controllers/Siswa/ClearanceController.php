@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Siswa;
 use App\Enums\FineStatus;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -86,5 +87,19 @@ class ClearanceController extends Controller
                 'lastUpdated' => now()->toIso8601String(),
             ],
         ]);
+    }
+
+    public function print()
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if (!$user->canGetClearance()) {
+            return redirect()->back()->with('error', 'Anda belum memenuhi syarat bebas pustaka.');
+        }
+
+        $pdf = Pdf::loadView('clearance.print', ['user' => $user]);
+        
+        return $pdf->stream('Surat_Bebas_Perpustakaan_'.$user->nis.'.pdf');
     }
 }

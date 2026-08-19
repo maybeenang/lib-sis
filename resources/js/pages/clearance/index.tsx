@@ -54,7 +54,6 @@ function RequirementItem({ requirement }: { requirement: Requirement }) {
 }
 
 function EligibleStatusCard() {
-    return null;
     return (
         <Card className="overflow-hidden border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-white">
             <CardContent className="p-6">
@@ -67,13 +66,11 @@ function EligibleStatusCard() {
 
                     {/* Action Buttons */}
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                        <Button className="gap-2">
-                            <Download size={16} />
-                            Unduh Surat Keterangan
-                        </Button>
-                        <Button variant="outline" className="gap-2">
-                            <Printer size={16} />
-                            Cetak Langsung
+                        <Button className="gap-2" asChild>
+                            <a href="/clearance/print" target="_blank">
+                                <Printer size={16} />
+                                Cetak Surat Keterangan
+                            </a>
                         </Button>
                     </div>
                 </div>

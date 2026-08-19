@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\LoansExport;
+use Maatwebsite\Excel\Facades\Excel;
+
 use App\Enums\FileType;
 use App\Enums\LoanStatus;
 use App\Http\Controllers\Controller;
@@ -219,5 +222,10 @@ class LoanController extends Controller
         return redirect()
             ->route('admin.loans.index', ['filter' => 'active'])
             ->with('success', $message);
+    }
+
+    public function export(Request $request)
+    {
+        return Excel::download(new LoansExport($request->start_date, $request->end_date), 'data-peminjaman.xlsx');
     }
 }

@@ -104,6 +104,7 @@ Route::middleware(['auth', 'siswa', 'password.changed'])->group(function () {
 
     // Clearance / Bebas Pustaka
     Route::get('/clearance', [ClearanceController::class, 'index'])->name('clearance.index');
+    Route::get('/clearance/print', [ClearanceController::class, 'print'])->name('clearance.print');
 
     // Library Visits / Isi Kunjungan
     Route::get('/visits', [LibraryVisitController::class, 'index'])->name('visits.index');
@@ -148,6 +149,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->as('admin.')->group(funct
     Route::delete('/categories/{category}', [AdminCategoryController::class, 'destroy'])->name('categories.destroy');
 
     // Loans - Data Peminjaman
+    Route::get('/loans/export', [AdminLoanController::class, 'export'])->name('loans.export');
     Route::get('/loans', [AdminLoanController::class, 'index'])->name('loans.index');
     Route::get('/loans/{loan}', [AdminLoanController::class, 'show'])->name('loans.show');
     Route::post('/loans/{loan}/approve', [AdminLoanController::class, 'approve'])->name('loans.approve');
@@ -155,6 +157,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->as('admin.')->group(funct
     Route::post('/loans/{loan}/return', [AdminLoanController::class, 'processReturn'])->name('loans.return');
 
     // Returns - Data Pengembalian
+    Route::get('/returns/export', [AdminReturnController::class, 'export'])->name('returns.export');
     Route::get('/returns', [AdminReturnController::class, 'index'])->name('returns.index');
     Route::get('/returns/{loan}', [AdminReturnController::class, 'show'])->name('returns.show');
 
@@ -179,12 +182,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->as('admin.')->group(funct
     Route::delete('/admins/{admin}', [AdminManagementController::class, 'destroy'])->name('admins.destroy');
 
     // Fines - Verifikasi Denda
+    Route::get('/fines/export', [AdminFineController::class, 'export'])->name('fines.export');
     Route::get('/fines', [AdminFineController::class, 'index'])->name('fines.index');
     Route::get('/fines/{fine}', [AdminFineController::class, 'show'])->name('fines.show');
     Route::post('/fines/{fine}/verify', [AdminFineController::class, 'verify'])->name('fines.verify');
     Route::post('/fines/{fine}/reject', [AdminFineController::class, 'reject'])->name('fines.reject');
 
     // Library Visits - Data Kunjungan Perpustakaan
+    Route::get('/visits/export', [AdminLibraryVisitController::class, 'export'])->name('visits.export');
     Route::get('/visits', [AdminLibraryVisitController::class, 'index'])->name('visits.index');
 
     // Import Data - Import Siswa & Buku (POST only, no dedicated pages)

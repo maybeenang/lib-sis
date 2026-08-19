@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AdminLayout from '@/layouts/admin/admin-layout';
+import { ExportDialog } from '@/components/admin/export-dialog';
 import { LibraryVisit, PaginatedData } from '@/types';
 import { Head, router } from '@inertiajs/react';
 import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
@@ -185,6 +186,7 @@ export default function Index({ visits, stats, filters }: PageProps) {
                             <p className="text-sm text-muted-foreground">Monitor kunjungan siswa ke perpustakaan</p>
                         </div>
                     </div>
+                    <ExportDialog title="Data Kunjungan" exportUrl="/admin/visits/export" />
                 </div>
 
                 {/* Stats Cards */}

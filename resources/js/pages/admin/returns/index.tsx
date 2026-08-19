@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ServerTable } from '@/components/ui/server-table';
 import AdminLayout from '@/layouts/admin/admin-layout';
+import { ExportDialog } from '@/components/admin/export-dialog';
 import { formatDateTime } from '@/lib/utils';
 import type { PaginatedData } from '@/types';
 import { Head, router } from '@inertiajs/react';
@@ -185,9 +186,12 @@ export default function ReturnsIndex({ returns, stats, filters }: ReturnsIndexPr
 
             <div className="space-y-6">
                 {/* Page Header */}
-                <div>
-                    <h1 className="text-2xl font-bold text-foreground">Data Pengembalian</h1>
-                    <p className="mt-1 text-muted-foreground">Riwayat pengembalian buku oleh siswa</p>
+                <div className="flex justify-between items-center">
+                    <div>
+                        <h1 className="text-2xl font-bold text-foreground">Data Pengembalian</h1>
+                        <p className="mt-1 text-muted-foreground">Riwayat pengembalian buku oleh siswa</p>
+                    </div>
+                    <ExportDialog title="Data Pengembalian" exportUrl="/admin/returns/export" />
                 </div>
 
                 {/* Stats Cards */}
