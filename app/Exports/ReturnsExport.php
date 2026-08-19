@@ -21,16 +21,16 @@ class ReturnsExport implements FromQuery, WithHeadings, WithMapping
 
     public function query()
     {
-        $query = Loan::query()->where('status', LoanStatus::Returned)->with(['user', 'book']);
+        $query = Loan::query()->where('status', \App\Enums\LoanStatus::Returned)->with(['user', 'book']);
         
         if ($this->startDate) {
-            $query->whereDate('return_date', '>=', $this->startDate);
+            $query->whereDate('returned_at', '>=', $this->startDate);
         }
         if ($this->endDate) {
-            $query->whereDate('return_date', '<=', $this->endDate);
+            $query->whereDate('returned_at', '<=', $this->endDate);
         }
         
-        return $query->orderBy('return_date', 'desc');
+        return $query->orderBy('returned_at', 'desc');
     }
 
     public function headings(): array
@@ -41,7 +41,7 @@ class ReturnsExport implements FromQuery, WithHeadings, WithMapping
     public function map($loan): array
     {
         return [
-            $loan->return_date ? \Carbon\Carbon::parse($loan->return_date)->format('d-m-Y') : '-',
+            $loan->returned_at ? \Carbon\Carbon::parse($loan->returned_at)->format('d-m-Y') : '-',
             $loan->due_date ? \Carbon\Carbon::parse($loan->due_date)->format('d-m-Y') : '-',
             $loan->user->name ?? '-',
             $loan->book->title ?? '-',

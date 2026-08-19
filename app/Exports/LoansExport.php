@@ -23,13 +23,13 @@ class LoansExport implements FromQuery, WithHeadings, WithMapping
         $query = Loan::query()->with(['user', 'book']);
         
         if ($this->startDate) {
-            $query->whereDate('loan_date', '>=', $this->startDate);
+            $query->whereDate('created_at', '>=', $this->startDate);
         }
         if ($this->endDate) {
-            $query->whereDate('loan_date', '<=', $this->endDate);
+            $query->whereDate('created_at', '<=', $this->endDate);
         }
         
-        return $query->orderBy('loan_date', 'desc');
+        return $query->orderBy('created_at', 'desc');
     }
 
     public function headings(): array
@@ -40,7 +40,7 @@ class LoansExport implements FromQuery, WithHeadings, WithMapping
     public function map($loan): array
     {
         return [
-            $loan->loan_date ? (\Carbon\Carbon::parse($loan->loan_date)->format('d-m-Y')) : '-',
+            $loan->borrowed_at ? (\Carbon\Carbon::parse($loan->borrowed_at)->format('d-m-Y')) : ($loan->requested_at ? (\Carbon\Carbon::parse($loan->requested_at)->format('d-m-Y')) : '-'),
             $loan->due_date ? (\Carbon\Carbon::parse($loan->due_date)->format('d-m-Y')) : '-',
             $loan->user->name ?? '-',
             $loan->book->title ?? '-',
