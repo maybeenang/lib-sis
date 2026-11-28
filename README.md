@@ -1,33 +1,33 @@
 # lib-sis
 
-**Sistem Informasi Perpustakaan Sekolah (Library Information System)** — aplikasi web berbasis **Laravel 12 + Inertia.js + React 19** dengan dua peran utama: **Admin** (petugas perpustakaan) dan **Siswa**.
+A **School Library Information System** web app built on **Laravel 12 + Inertia.js + React 19** with two main roles: **Admin** (library staff) and **Student** (siswa).
 
-## Fitur
+## Features
 
 ### Admin
-- Manajemen buku & kategori (import/export)
-- Peminjaman & pengembalian (denda/keterlambatan otomatis — `FineStatus`, `LoanStatus`)
-- Kunjungan perpustakaan (library visits)
-- Manajemen user & kenaikan kelas (user promotion)
-- Export laporan (Excel/PDF: `maatwebsite/excel`, `barryvdh/laravel-dompdf`): Fines, Loans, Returns, Visits
-- Notifikasi, pengaturan (settings), dashboard monitoring
+- Book and category management (import/export)
+- Loans and returns with automatic overdue fines (`FineStatus`, `LoanStatus`)
+- Library visit tracking
+- User management and year promotion (user promotion)
+- Report exports (Excel/PDF via `maatwebsite/excel` and `barryvdh/laravel-dompdf`): fines, loans, returns, visits
+- Notifications, settings, and a monitoring dashboard
 
-### Siswa
-- Katalog buku, peminjaman, pengembalian, riwayat denda
-- Kunjungan perpustakaan, notifikasi, pengaturan akun
+### Student
+- Book catalog, loans, returns, fine history
+- Library visits, notifications, account settings
 
-## Teknologi
+## Tech Stack
 
-| Komponen | Teknologi |
+| Component | Technology |
 |---|---|
 | Backend | Laravel 12, PHP ^8.4, Laravel Octane |
 | Frontend | Inertia 2 + React 19 + Tailwind CSS 4 |
 | Storage | AWS S3 (flysystem) |
-| Laporan | Excel (maatwebsite), PDF (dompdf) |
+| Reports | Excel (maatwebsite), PDF (dompdf) |
 | Routing | Laravel Wayfinder |
 | Testing | Pest 4 |
 
-## Instalasi
+## Installation
 
 ```bash
 composer install
@@ -36,23 +36,23 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate --seed
 npm run dev
-php artisan serve      # atau: php artisan octane:start
+php artisan serve      # or: php artisan octane:start
 ```
 
-Konfigurasi tambahan (S3, mail, database) ada di `.env.example`.
+Additional configuration (S3, mail, database) is documented in `.env.example`.
 
 ## Testing
 
 ```bash
-php artisan test       # / vendor/bin/pest
+php artisan test       # or: vendor/bin/pest
 ```
 
-## Struktur Proyek (ringkas)
+## Project Structure (summary)
 
 ```
 ├── app/
-│   ├── Enums/               # LoanStatus, FineStatus, UserRole, FileType, dll.
-│   ├── Exports/             # Export Excel (Fines, Loans, Returns, Visits)
+│   ├── Enums/               # LoanStatus, FineStatus, UserRole, FileType, etc.
+│   ├── Exports/             # Excel exports (fines, loans, returns, visits)
 │   └── Http/Controllers/
 │       ├── Admin/           # Book, Loan, Return, Fine, Visit, User, Setting, ...
 │       └── Siswa/           # Book, Loan, Return, Fine, Visit, Clearance, ...
@@ -60,6 +60,6 @@ php artisan test       # / vendor/bin/pest
 └── composer.json
 ```
 
-## Lisensi
+## License
 
-MIT (sesuai `composer.json`).
+MIT (per `composer.json`).
