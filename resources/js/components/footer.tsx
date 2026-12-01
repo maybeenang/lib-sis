@@ -16,12 +16,12 @@ export default function Footer() {
                                 <Logo size={32} className="h-full w-full object-contain" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold text-foreground">MA AL-MA'RUF</h3>
+                                <h3 className="text-lg font-bold text-foreground">SEKOLAH CAKRAWALA</h3>
                                 <p className="text-xs text-muted-foreground">Perpustakaan Digital</p>
                             </div>
                         </div>
                         <p className="max-w-md leading-relaxed text-muted-foreground">
-                            Sistem informasi perpustakaan digital MA Al-Ma'ruf Margodadi yang memudahkan siswa dalam mengakses dan meminjam buku
+                            Sistem informasi perpustakaan digital Sekolah Cakrawala yang memudahkan siswa dalam mengakses dan meminjam buku
                             secara online.
                         </p>
                     </div>
@@ -31,7 +31,7 @@ export default function Footer() {
                         <h3 className="mb-4 text-xs font-bold tracking-wider text-foreground uppercase">TENTANG KAMI</h3>
                         <div className="mb-4 h-1 w-12 rounded-full bg-primary"></div>
                         <p className="max-w-md leading-relaxed text-muted-foreground">
-                            Perpustakaan MA Al-Ma'ruf Margodadi berkomitmen menyediakan layanan literasi digital terbaik untuk mendukung kegiatan
+                            Perpustakaan Sekolah Cakrawala berkomitmen menyediakan layanan literasi digital terbaik untuk mendukung kegiatan
                             belajar mengajar civitas akademika.
                         </p>
                     </div>
@@ -43,11 +43,11 @@ export default function Footer() {
                         <div className="space-y-3">
                             <div className="flex items-start gap-3 text-muted-foreground">
                                 <MapPin size={18} className="mt-0.5 flex-shrink-0 text-primary" />
-                                <span>Jl. Raya Margodadi, Kec. Seyegan, Kab. Sleman</span>
+                                <span>Jalan Literasi No. 1, Kota Cakrawala</span>
                             </div>
                             <div className="flex items-center gap-3 text-muted-foreground">
                                 <Mail size={18} className="flex-shrink-0 text-primary" />
-                                <span>perpustakaan@maalmaruf.sch.id</span>
+                                <span>kontak@pustaka.example.test</span>
                             </div>
                         </div>
                     </div>
@@ -57,7 +57,7 @@ export default function Footer() {
             {/* Copyright Bar */}
             <div className="border-t border-border bg-secondary/50 py-4">
                 <p className="text-center text-sm text-muted-foreground">
-                    &copy; {currentYear} Perpustakaan MA Al-Ma'ruf Margodadi. All rights reserved.
+                    &copy; {currentYear} Perpustakaan Sekolah Cakrawala. All rights reserved.
                 </p>
             </div>
         </footer>

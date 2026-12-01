@@ -103,12 +103,12 @@ class UsersImport implements SkipsOnError, ToModel, WithBatchInserts, WithChunkR
 
     /**
      * Generate email based on role
-     * - Siswa: {firstname}.{nis}@student.almaruf.sch.id
-     * - Admin: {firstname}.{nis}@staff.almaruf.sch.id
+     * - Siswa: {firstname}.{nis}@student.example.test
+     * - Admin: {firstname}.{nis}@staff.example.test
      *
      * Examples:
-     * - "REVA CITRA PERTIWI" + "233047" + "siswa" → "reva.233047@student.almaruf.sch.id"
-     * - "M. GHUFRON,S.Pd.I" + "00001" + "admin" → "m.00001@staff.almaruf.sch.id"
+     * - "SISWA DEMO" + "233047" + "siswa" → "siswa.233047@student.example.test"
+     * - "ADMIN DEMO" + "00001" + "admin" → "admin.00001@staff.example.test"
      */
     private function generateEmail(string $fullName, string $nis, string $role): string
     {
@@ -118,7 +118,7 @@ class UsersImport implements SkipsOnError, ToModel, WithBatchInserts, WithChunkR
         // Remove dots and commas for cleaner email
         $firstName = str_replace(['.', ','], '', $firstName);
 
-        $domain = $role === 'admin' ? 'staff.almaruf.sch.id' : 'student.almaruf.sch.id';
+        $domain = $role === 'admin' ? config('library.staff_email_domain') : config('library.student_email_domain');
 
         return "{$firstName}.{$nis}@{$domain}";
     }
@@ -129,21 +129,21 @@ class UsersImport implements SkipsOnError, ToModel, WithBatchInserts, WithChunkR
      *
      * Examples:
      * - "2008-08-13" → "13082008"
-     * - "0000-00-00" → "almaruf2024"
-     * - "" → "almaruf2024"
+     * - "0000-00-00" → "cakrawala2024"
+     * - "" → "cakrawala2024"
      */
     private function generatePassword(string $dateOfBirth): string
     {
         // Handle invalid or empty dates
         if (empty($dateOfBirth) || $dateOfBirth === '0000-00-00') {
-            return 'almaruf2024';
+            return 'cakrawala2024';
         }
 
         $timestamp = strtotime($dateOfBirth);
 
         // If strtotime failed, use default password
         if ($timestamp === false) {
-            return 'almaruf2024';
+            return 'cakrawala2024';
         }
 
         return date('dmY', $timestamp);

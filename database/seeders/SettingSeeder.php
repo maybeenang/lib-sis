@@ -27,7 +27,7 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'library_name',
-                'value' => 'MA Al-Ma\'ruf - Perpustakaan Digital',
+                'value' => 'Sekolah Cakrawala - Perpustakaan Digital',
             ],
             [
                 'key' => 'library_address',

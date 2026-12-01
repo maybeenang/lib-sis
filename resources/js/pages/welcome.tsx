@@ -26,7 +26,7 @@ export default function Welcome({ welcome_hero_image }: WelcomeProps) {
                 <Card className="overflow-hidden">
                     <CardContent className="p-6 text-center md:p-10">
                         <h1 className="text-3xl font-bold text-foreground md:text-4xl">SELAMAT DATANG</h1>
-                        <p className="mt-2 text-lg text-muted-foreground">Perpustakaan MA Al-Ma'ruf Margodadi</p>
+                        <p className="mt-2 text-lg text-muted-foreground">Perpustakaan Sekolah Cakrawala</p>
                         <div className="mx-auto mt-4 h-1.5 w-24 rounded-full bg-primary"></div>
 
                         <div className="mt-8 overflow-hidden rounded-2xl">
@@ -36,7 +36,7 @@ export default function Welcome({ welcome_hero_image }: WelcomeProps) {
                         </div>
 
                         <p className="mx-auto mt-8 max-w-2xl leading-relaxed text-muted-foreground">
-                            Perpustakaan MA Al-Ma'ruf Margodadi adalah sistem informasi perpustakaan yang menyediakan berbagai koleksi buku dan
+                            Perpustakaan Sekolah Cakrawala adalah sistem informasi perpustakaan yang menyediakan berbagai koleksi buku dan
                             referensi untuk mendukung kegiatan belajar mengajar. Kami berkomitmen untuk menyediakan akses informasi yang mudah dan
                             cepat bagi seluruh civitas akademika.
                         </p>

@@ -141,7 +141,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                             </div>
                             <div>
                                 <SheetTitle>Menu</SheetTitle>
-                                <p className="text-xs text-muted-foreground">Perpustakaan MA Al-Ma'ruf</p>
+                                <p className="text-xs text-muted-foreground">Perpustakaan Sekolah Cakrawala</p>
                             </div>
                         </div>
                     </SheetHeader>

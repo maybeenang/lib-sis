@@ -56,7 +56,7 @@ export default function LoginPage() {
                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-2">
                                 <Logo size={40} className="h-full w-full object-contain" />
                             </div>
-                            <span className="text-xl font-bold text-primary">MA AL-MA'RUF</span>
+                            <span className="text-xl font-bold text-primary">SEKOLAH CAKRAWALA</span>
                         </div>
                         <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Selamat Datang di Perpustakaan Digital</h1>
                         <p className="mt-3 text-lg text-muted-foreground">Akses ribuan koleksi buku dan kelola peminjaman dengan mudah.</p>

@@ -85,9 +85,9 @@ export default function EditAdmin({ admin }: EditAdminProps) {
 
     // Format date for display in info box
     const formatPasswordPreview = (dateStr: string): string => {
-        if (!dateStr) return 'almaruf2026';
+        if (!dateStr) return 'cakrawala2026';
         const date = new Date(dateStr);
-        if (isNaN(date.getTime())) return 'almaruf2026';
+        if (isNaN(date.getTime())) return 'cakrawala2026';
         const day = String(date.getDate()).padStart(2, '0');
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const year = date.getFullYear();
@@ -167,7 +167,7 @@ export default function EditAdmin({ admin }: EditAdminProps) {
                                     <Input
                                         id="email"
                                         type="email"
-                                        placeholder="email@staff.almaruf.sch.id"
+                                        placeholder="email@staff.example.test"
                                         value={data.email}
                                         onChange={(e) => setData('email', e.target.value)}
                                         aria-invalid={!!errors.email}
