@@ -71,7 +71,7 @@ class AdminManagementController extends Controller
         if (! empty($validated['date_of_birth'])) {
             $defaultPassword = User::generateDefaultPassword($validated['date_of_birth']);
         } else {
-            $defaultPassword = 'almaruf2024'; // Default password untuk admin tanpa tanggal lahir
+            $defaultPassword = 'cakrawala2024'; // Default password untuk admin tanpa tanggal lahir
         }
 
         User::create([

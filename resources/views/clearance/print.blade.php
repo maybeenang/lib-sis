@@ -17,17 +17,8 @@
 </head>
 <body>
     <div class="header">
-        @php
-            $imagePath = public_path('images/kop-surat.jpeg');
-            $imageData = file_exists($imagePath) ? base64_encode(file_get_contents($imagePath)) : '';
-            $src = 'data:image/png;base64,' . $imageData;
-        @endphp
-        @if(file_exists($imagePath))
-            <img src="{{ $src }}" class="kop-surat" alt="Kop Surat">
-        @else
-            <h2>PERPUSTAKAAN SEKOLAH</h2>
-            <p>MA AL-MA'RUF MARGODADI</p>
-        @endif
+        <h2>PERPUSTAKAAN SEKOLAH</h2>
+        <p>SEKOLAH CAKRAWALA</p>
     </div>
 
     <div class="title">SURAT KETERANGAN BEBAS PERPUSTAKAAN</div>
@@ -35,7 +26,7 @@
     <p class="number"> Nomor: 02 / ... / MA / VIII / 2026 </p>
 
     <div class="content">
-        <p> Yang bertanda tangan di bawah ini, Kepala Perpustakaan MA Al-Ma’ruf Margodadi, dengan ini
+        <p> Yang bertanda tangan di bawah ini, Kepala Perpustakaan Sekolah Cakrawala, dengan ini
 menerangkan bahwa: </p>
         <table style="margin-left: 5px; margin-bottom: 20px;">
             <tr>
@@ -64,20 +55,20 @@ menerangkan bahwa: </p>
                 <strong>
                 tidak memiliki tanggungan denda
                 </strong>
-                atau kewajiban lainnya di Perpustakaan MA Al-Ma'ruf Margodadai.
+                atau kewajiban lainnya di Perpustakaan Sekolah Cakrawala.
         </p>
         <p class="justify">Demikian surat keterangan ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
     </div>
 
     <div class="signature">
-        <p>Sumberejo, {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('d F Y') }}</p>
+        <p>Kota Cakrawala, {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('d F Y') }}</p>
         <p>Mengetahui,
             <br>
 Kepala Perpustakaan
             </p>
         <div class="signature-space"></div>
         <p>
-Yeni Rahayu, S.T.
+Petugas Perpustakaan
             <br>
             NIP.
             </p>

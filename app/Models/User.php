@@ -238,7 +238,7 @@ class User extends Authenticatable
     {
         if (! $this->date_of_birth) {
             $this->update([
-                'password' => Hash::make('almaruf2026'),
+                'password' => Hash::make('cakrawala2026'),
                 'password_changed_at' => null,
             ]);
             return;

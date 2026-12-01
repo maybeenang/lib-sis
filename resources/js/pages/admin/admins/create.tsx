@@ -34,9 +34,9 @@ export default function CreateAdmin() {
 
     // Format date for password preview
     const formatPasswordPreview = (dateStr: string): string => {
-        if (!dateStr) return 'ddmmyyyy atau almaruf2024';
+        if (!dateStr) return 'ddmmyyyy atau cakrawala2024';
         const date = new Date(dateStr);
-        if (isNaN(date.getTime())) return 'almaruf2024';
+        if (isNaN(date.getTime())) return 'cakrawala2024';
         const day = String(date.getDate()).padStart(2, '0');
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const year = date.getFullYear();
@@ -115,7 +115,7 @@ export default function CreateAdmin() {
                                 <Input
                                     id="email"
                                     type="email"
-                                    placeholder="contoh@staff.almaruf.sch.id"
+                                    placeholder="contoh@staff.example.test"
                                     value={data.email}
                                     onChange={(e) => setData('email', e.target.value)}
                                     className={errors.email ? 'border-destructive focus-visible:ring-destructive' : ''}
@@ -177,7 +177,7 @@ export default function CreateAdmin() {
                                         <p className="text-xs text-blue-600">
                                             {data.date_of_birth
                                                 ? 'Password dibuat dari tanggal lahir (format: ddmmyyyy)'
-                                                : 'Jika tanggal lahir tidak diisi, password default: almaruf2024'}
+                                                : 'Jika tanggal lahir tidak diisi, password default: cakrawala2024'}
                                         </p>
                                     </div>
                                 </div>

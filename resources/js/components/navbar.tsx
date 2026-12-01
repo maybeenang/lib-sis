@@ -151,7 +151,7 @@ export default function Navbar({ variant = 'primary', onSidebarToggle, showSideb
                                 <Logo size={32} className="h-full w-full object-contain" />
                             </div>
                             <div className="overflow-hidden">
-                                <h1 className={`truncate text-base leading-tight font-bold md:text-lg ${styles.title}`}>MA Al-Ma'ruf</h1>
+                                <h1 className={`truncate text-base leading-tight font-bold md:text-lg ${styles.title}`}>Sekolah Cakrawala</h1>
                                 <p className={`truncate text-xs ${styles.subtitle}`}>Perpustakaan Digital</p>
                             </div>
                         </Link>
@@ -182,7 +182,7 @@ export default function Navbar({ variant = 'primary', onSidebarToggle, showSideb
                                             <Logo size={32} className="h-full w-full object-contain" />
                                         </div>
                                         <div>
-                                            <SheetTitle>MA Al-Ma'ruf</SheetTitle>
+                                            <SheetTitle>Sekolah Cakrawala</SheetTitle>
                                             <p className="text-xs text-muted-foreground">Perpustakaan Digital</p>
                                         </div>
                                     </div>

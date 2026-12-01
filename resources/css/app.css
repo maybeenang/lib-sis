@@ -79,19 +79,19 @@
 :root {
     /* ================================
        EMERALD PALETTE
-       Base: oklch(59.6% 0.145 163.225)
+       Base: oklch(59.6% 0.145 275)
        ================================ */
-    --emerald-50: oklch(97.8% 0.018 163.225);
-    --emerald-100: oklch(94.5% 0.038 163.225);
-    --emerald-200: oklch(89.2% 0.068 163.225);
-    --emerald-300: oklch(81.5% 0.098 163.225);
-    --emerald-400: oklch(72% 0.125 163.225);
-    --emerald-500: oklch(59.6% 0.145 163.225);
-    --emerald-600: oklch(52% 0.135 163.225);
-    --emerald-700: oklch(44.5% 0.118 163.225);
-    --emerald-800: oklch(37% 0.095 163.225);
-    --emerald-900: oklch(30% 0.072 163.225);
-    --emerald-950: oklch(22% 0.048 163.225);
+    --emerald-50: oklch(97.8% 0.018 275);
+    --emerald-100: oklch(94.5% 0.038 275);
+    --emerald-200: oklch(89.2% 0.068 275);
+    --emerald-300: oklch(81.5% 0.098 275);
+    --emerald-400: oklch(72% 0.125 275);
+    --emerald-500: oklch(59.6% 0.145 275);
+    --emerald-600: oklch(52% 0.135 275);
+    --emerald-700: oklch(44.5% 0.118 275);
+    --emerald-800: oklch(37% 0.095 275);
+    --emerald-900: oklch(30% 0.072 275);
+    --emerald-950: oklch(22% 0.048 275);
 
     /* ================================
        STATUS COLORS
@@ -108,47 +108,47 @@
        ================================ */
     --radius: 0.25rem;
 
-    --background: oklch(98.5% 0.004 163.225);
-    --foreground: oklch(22% 0.025 163.225);
+    --background: oklch(97% 0.006 275);
+    --foreground: oklch(22% 0.025 275);
 
     --card: oklch(100% 0 0);
-    --card-foreground: oklch(22% 0.025 163.225);
+    --card-foreground: oklch(22% 0.025 275);
 
     --popover: oklch(100% 0 0);
-    --popover-foreground: oklch(22% 0.025 163.225);
+    --popover-foreground: oklch(22% 0.025 275);
 
-    --primary: oklch(59.6% 0.145 163.225);
+    --primary: oklch(34% 0.09 275);
     --primary-foreground: oklch(98% 0 0);
 
-    --secondary: oklch(94.5% 0.038 163.225);
-    --secondary-foreground: oklch(44.5% 0.118 163.225);
+    --secondary: oklch(94.5% 0.016 275);
+    --secondary-foreground: oklch(35% 0.06 275);
 
-    --muted: oklch(96% 0.008 163.225);
-    --muted-foreground: oklch(50% 0.025 163.225);
+    --muted: oklch(96% 0.008 275);
+    --muted-foreground: oklch(43% 0.02 275);
 
-    --accent: oklch(52% 0.135 163.225);
+    --accent: oklch(40% 0.09 275);
     --accent-foreground: oklch(98% 0 0);
 
     --destructive: oklch(55% 0.22 27);
 
-    --border: oklch(90% 0.018 163.225);
-    --input: oklch(90% 0.018 163.225);
-    --ring: oklch(59.6% 0.145 163.225);
+    --border: oklch(88% 0.009 275);
+    --input: oklch(90% 0.018 275);
+    --ring: oklch(49% 0.10 275);
 
-    --chart-1: oklch(59.6% 0.145 163.225);
-    --chart-2: oklch(72% 0.125 163.225);
-    --chart-3: oklch(44.5% 0.118 163.225);
-    --chart-4: oklch(81.5% 0.098 163.225);
-    --chart-5: oklch(52% 0.135 163.225);
+    --chart-1: oklch(59.6% 0.145 275);
+    --chart-2: oklch(72% 0.125 275);
+    --chart-3: oklch(44.5% 0.118 275);
+    --chart-4: oklch(81.5% 0.098 275);
+    --chart-5: oklch(52% 0.135 275);
 
     --sidebar: oklch(100% 0 0);
-    --sidebar-foreground: oklch(22% 0.025 163.225);
-    --sidebar-primary: oklch(59.6% 0.145 163.225);
+    --sidebar-foreground: oklch(22% 0.025 275);
+    --sidebar-primary: oklch(59.6% 0.145 275);
     --sidebar-primary-foreground: oklch(98% 0 0);
-    --sidebar-accent: oklch(94.5% 0.038 163.225);
-    --sidebar-accent-foreground: oklch(44.5% 0.118 163.225);
-    --sidebar-border: oklch(90% 0.018 163.225);
-    --sidebar-ring: oklch(59.6% 0.145 163.225);
+    --sidebar-accent: oklch(94.5% 0.038 275);
+    --sidebar-accent-foreground: oklch(44.5% 0.118 275);
+    --sidebar-border: oklch(90% 0.018 275);
+    --sidebar-ring: oklch(59.6% 0.145 275);
 }
 
 @layer base {
@@ -171,20 +171,22 @@
     /* Shadow utilities — tetap dipertahankan */
     .shadow-soft {
         box-shadow:
-            0 1px 3px 0 rgb(0 0 0 / 0.05),
-            0 1px 2px -1px rgb(0 0 0 / 0.05);
+            0 0 0 1px rgb(20 30 25 / 0.06),
+            0 1px 2px 0 rgb(20 30 25 / 0.10);
     }
 
     .shadow-soft-md {
         box-shadow:
-            0 4px 6px -1px rgb(0 0 0 / 0.07),
-            0 2px 4px -2px rgb(0 0 0 / 0.05);
+            0 0 0 1px rgb(24 22 38 / 0.07),
+            0 1px 2px rgb(24 22 38 / 0.12),
+            0 3px 4px -2px rgb(24 22 38 / 0.08);
     }
 
     .shadow-soft-lg {
         box-shadow:
-            0 10px 15px -3px rgb(0 0 0 / 0.08),
-            0 4px 6px -4px rgb(0 0 0 / 0.06);
+            0 0 0 1px rgb(24 22 38 / 0.07),
+            0 1px 2px rgb(24 22 38 / 0.14),
+            0 6px 8px -4px rgb(24 22 38 / 0.14);
     }
 
     /* Accent left border — pengganti gradient section */
